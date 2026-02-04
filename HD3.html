@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Infinito</title>
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  background:
+    url("https://i.pinimg.com/originals/34/e0/06/34e00680767f92d86b15f62b9421fa9e.gif")
+    center / cover no-repeat,
+    #f3b4c6;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: Arial, sans-serif;
+  cursor: none;
+  overflow: hidden;
+}
+
+.contenedor {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 22px;
+}
+
+/* Imagen */
+.imagen {
+  width: 320px;
+  height: 230px;
+  border-radius: 22px;
+  background-image: url("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQzRSbc2JBrLilkKqJW8MN0n3AIqPxAsjUVJ80Vdu5oTKzhccCy");
+  background-size: cover;
+  background-position: center;
+}
+
+/* Música */
+.music-box {
+  background: rgba(255, 235, 220, 0.95);
+  padding: 14px 26px;
+  border-radius: 22px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.music-box button {
+  border: none;
+  background: #f472b6;
+  color: white;
+  font-size: 18px;
+  padding: 8px 14px;
+  border-radius: 50%;
+  cursor: none;
+}
+
+.song-name {
+  font-size: 14px;
+  color: #4a044e;
+  min-width: 220px;
+  text-align: center;
+  cursor: none;
+}
+
+/* Caja botones */
+.box {
+  position: relative;
+  width: 420px;
+  height: 260px;
+  background: #f5d0b5;
+  border-radius: 24px;
+  text-align: center;
+  padding-top: 30px;
+}
+
+/* 🔹 SOLO ESTOS BOTONES SE AGRANDAN 🔹 */
+button.opcion {
+  position: absolute;
+  padding: 16px 32px;   /* antes 12px 24px */
+  font-size: 18px;      /* antes 16px */
+  border-radius: 16px;  /* apenas más suave */
+  border: none;
+  cursor: none;
+}
+
+#si {
+  left: 90px;
+  top: 160px;
+  background: #22c55e;
+  color: white;
+}
+
+#no {
+  left: 250px;
+  top: 160px;
+  background: #ef4444;
+  color: white;
+  pointer-events: none;
+  transition: background 0.3s;
+}
+
+/* Cursor falso */
+#fakeCursor {
+  position: fixed;
+  width: 14px;
+  height: 14px;
+  border: 2px solid #38bdf8;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+}
+
+#fakeCursor.brillo {
+  box-shadow:
+    0 0 10px rgba(56,189,248,0.9),
+    0 0 25px rgba(56,189,248,0.7),
+    0 0 40px rgba(56,189,248,0.4);
+}
+
+/* Onda */
+.onda {
+  position: fixed;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 2px solid rgba(56,189,248,0.7);
+  pointer-events: none;
+  transform: translate(-50%, -50%) scale(0);
+  animation: onda 0.6s ease-out forwards;
+  z-index: 9998;
+}
+
+@keyframes onda {
+  to {
+    transform: translate(-50%, -50%) scale(2.5);
+    opacity: 0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="contenedor">
+
+  <div class="imagen"></div>
+
+  <div class="music-box">
+    <button id="prev">⏮</button>
+    <div class="song-name" id="songName">Canción 2</div>
+    <button id="next">⏭</button>
+  </div>
+
+  <div class="box">
+    <h2>¿Aceptarías?</h2>
+    <button class="opcion" id="si"
+      onclick="alert('Sabía que dirías que sí 😌')">Sí</button>
+    <button class="opcion" id="no">No</button>
+  </div>
+
+</div>
+
+<div id="fakeCursor"></div>
+
+<script>
+/* ---------- MÚSICA ---------- */
+const songs = [
+  { name: "Canción 2", src: "https://www.dropbox.com/scl/fi/i2wji1vpo5gv2vusl065b/Inochi-No-Namae-The-Name-of-Life-Instrumental.mp3?raw=1" },
+  { name: "Canción 3", src: "https://www.dropbox.com/scl/fi/i2wji1vpo5gv2vusl065b/Inochi-No-Namae-The-Name-of-Life-Instrumental.mp3?raw=1" },
+  { name: "Canción 4", src: "https://www.dropbox.com/scl/fi/i2wji1vpo5gv2vusl065b/Inochi-No-Namae-The-Name-of-Life-Instrumental.mp3?raw=1" },
+  { name: "Canción 5", src: "https://www.dropbox.com/scl/fi/i2wji1vpo5gv2vusl065b/Inochi-No-Namae-The-Name-of-Life-Instrumental.mp3?raw=1" },
+  { name: "Canción 6", src: "https://www.dropbox.com/scl/fi/i2wji1vpo5gv2vusl065b/Inochi-No-Namae-The-Name-of-Life-Instrumental.mp3?raw=1" },
+  { name: "Canción 7", src: "https://www.dropbox.com/scl/fi/i2wji1vpo5gv2vusl065b/Inochi-No-Namae-The-Name-of-Life-Instrumental.mp3?raw=1" },
+  { name: "Canción 8", src: "https://www.dropbox.com/scl/fi/i2wji1vpo5gv2vusl065b/Inochi-No-Namae-The-Name-of-Life-Instrumental.mp3?raw=1" },
+  { name: "Canción 9", src: "https://www.dropbox.com/scl/fi/i2wji1vpo5gv2vusl065b/Inochi-No-Namae-The-Name-of-Life-Instrumental.mp3?raw=1" },
+  { name: "Canción 10", src: "https://www.dropbox.com/scl/fi/i2wji1vpo5gv2vusl065b/Inochi-No-Namae-The-Name-of-Life-Instrumental.mp3?raw=1" },
+  { name: "Canción 11", src: "https://www.dropbox.com/scl/fi/i2wji1vpo5gv2vusl065b/Inochi-No-Namae-The-Name-of-Life-Instrumental.mp3?raw=1" }
+];
+
+let current = 0;
+const audio = new Audio();
+audio.loop = true;
+
+const songName = document.getElementById("songName");
+
+function playSong(index) {
+  current = index;
+  audio.src = songs[current].src;
+  songName.textContent = songs[current].name;
+  audio.play().catch(()=>{});
+}
+
+document.getElementById("next").onclick = () => {
+  playSong((current + 1) % songs.length);
+};
+
+document.getElementById("prev").onclick = () => {
+  playSong((current - 1 + songs.length) % songs.length);
+};
+
+songName.onclick = () => {
+  if (audio.paused) audio.play().catch(()=>{});
+  else audio.pause();
+};
+
+document.addEventListener("click", () => {
+  if (!audio.src) playSong(current);
+}, { once: true });
+
+/* ---------- INFINITO ---------- */
+(() => {
+  const cursor = document.getElementById("fakeCursor");
+  const botonNo = document.getElementById("no");
+
+  let realX = innerWidth / 2, realY = innerHeight / 2;
+  let fakeX = realX, fakeY = realY;
+  let impacto = false;
+
+  document.addEventListener("mousemove", e => {
+    realX = e.clientX;
+    realY = e.clientY;
+  });
+
+  function loop() {
+    const r = botonNo.getBoundingClientRect();
+    const cx = r.left + r.width / 2;
+    const cy = r.top + r.height / 2;
+    const radio = Math.max(r.width, r.height) / 2 + 18;
+
+    const dx = realX - fakeX;
+    const dy = realY - fakeY;
+    const dist = Math.hypot(fakeX - cx, fakeY - cy);
+
+    const k = 120;
+    const factor = dist / (dist + k);
+
+    let nx = fakeX + dx * 0.15 * factor;
+    let ny = fakeY + dy * 0.15 * factor;
+
+    if (Math.hypot(nx - cx, ny - cy) < radio) {
+      const ang = Math.atan2(fakeY - cy, fakeX - cx);
+      nx = cx + Math.cos(ang) * radio;
+      ny = cy + Math.sin(ang) * radio;
+
+      cursor.classList.add("brillo");
+      botonNo.style.background = "#38bdf8";
+
+      if (!impacto) {
+        impacto = true;
+        const o = document.createElement("div");
+        o.className = "onda";
+        o.style.left = nx + "px";
+        o.style.top = ny + "px";
+        document.body.appendChild(o);
+        setTimeout(() => { o.remove(); impacto = false; }, 600);
+      }
+    } else {
+      cursor.classList.remove("brillo");
+      botonNo.style.background = "#ef4444";
+    }
+
+    fakeX = nx;
+    fakeY = ny;
+    cursor.style.left = fakeX + "px";
+    cursor.style.top = fakeY + "px";
+    requestAnimationFrame(loop);
+  }
+  loop();
+})();
+</script>
+
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
